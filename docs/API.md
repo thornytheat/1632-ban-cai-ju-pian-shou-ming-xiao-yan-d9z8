@@ -10,7 +10,10 @@
 - `blade_signature`
 - `kerf_ridge`
 - `mill_replay`
+- `missing_replay`
 - `feedstock_regimes`
 - `blade_changeover`
+
+`/api/modules/missing_replay` 返回缺测补估的独立回放证据：每个「分组 × 缺测模式」的配对笔数、补估与分组基线 MAE、采信结论，以及逐笔齐全/遮去配对估值。逐单证据 `row_evidence[].imputation` 给出该单据适用的模式、裁决原因和采用来源；CLI 对应 `inspect imputation`。
 
 `GET /api/decisions.csv` 导出本次候选。`POST /api/releases` 接受规划请求的原参数及 `expected_generation`、`run_id`。重试同一个运行标识返回原版本，试图用过期版本登记其他方案返回 409。

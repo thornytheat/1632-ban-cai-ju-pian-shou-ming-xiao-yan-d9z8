@@ -14,6 +14,7 @@
 | M6 | blade_changeover | 业务锁与资源分派 | `src/sawtrace/blade_changeover/service.py` | `tests/test_blade_changeover.py` |
 | M7 | shopfloor_certificate | 逐单证据与资源守恒 | `src/sawtrace/shopfloor_certificate/service.py` | `tests/test_shopfloor_certificate.py` |
 | M8 | blade_history | 版本登记与追溯 | `src/sawtrace/blade_history/service.py` | `tests/test_blade_history.py` |
+| M9 | missing_replay | 缺测补估的独立回放与采信门限 | `src/sawtrace/missing_replay/service.py` | `tests/test_missing_replay.py` |
 
 ## 易错边界
 
@@ -28,3 +29,6 @@
 | TRAP-44 | 稀疏或常量参考出现越界值时拦住自动分派 | `src/sawtrace/feedstock_regimes/service.py` | `tests/test_feedstock_regimes.py::test_constant_distribution_detects_outside` |
 | TRAP-53 | 同批重排仍得到相同证据和决策 | `src/sawtrace/shopfloor_certificate/service.py` | `tests/test_shopfloor_certificate.py::test_report_is_permutation_invariant` |
 | TRAP-54 | 单笔推理与合并调用的结果一致 | `src/sawtrace/kerf_ridge/service.py` | `tests/test_kerf_ridge.py::test_score_is_batch_invariant` |
+| TRAP-61 | 电流锯齿同缺但无同缺先例，单项回放过关也不采信 | `src/sawtrace/missing_replay/evaluation.py` | `tests/test_missing_replay.py::test_joint_pattern_requires_co_missing_precedent_even_when_replay_wins` |
+| TRAP-62 | 补估误差劣于分组基线时回退基线并转人工 | `src/sawtrace/missing_replay/evaluation.py` | `tests/test_missing_replay.py::test_imputation_above_group_baseline_falls_back_to_baseline` |
+| TRAP-63 | 晚到补录结果不能改变当时的缺测回放策略 | `src/sawtrace/missing_replay/service.py` | `tests/test_missing_replay.py::test_late_outcome_cannot_change_imputation_policy` |

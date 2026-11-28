@@ -57,6 +57,11 @@ tr[data-selected="true"] {background:var(--accent-soft)}
 #regimes {list-style:none; margin:0;padding:0}
 #regimes li {padding:4px 0;border-top:1px solid var(--line)}
 #regimes li[data-status="REGIME_CHANGED"] {color:var(--warning)}
+.imputation-audit {border-top:1px solid var(--line); padding-top:9px}
+.imputation-audit h3 {font-size:14px; margin-bottom:6px}
+.imputation-audit ul {list-style:none; margin:0; padding:0; max-height:210px; overflow:auto}
+.imputation-audit li {padding:4px 0; border-top:1px solid var(--line); color:var(--muted); font-size:12px; line-height:1.55}
+.imputation-audit li[data-status="REGIME_CHANGED"] {color:var(--warning)}
 .statusbar {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 17px; padding:13px 0; font-size:12px; color:var(--muted); border-top:1px solid var(--line); margin-top:var(--gap); font-variant-numeric:tabular-nums}
 @media (max-width:720px) {
   .frame {display:block}

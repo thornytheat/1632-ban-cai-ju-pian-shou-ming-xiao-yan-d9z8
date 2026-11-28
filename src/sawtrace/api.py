@@ -32,6 +32,7 @@ SECTIONS = {
     "blade_signature": "features",
     "kerf_ridge": "model",
     "mill_replay": "replay",
+    "missing_replay": "imputation",
     "feedstock_regimes": "shift",
     "blade_changeover": "resources",
 }

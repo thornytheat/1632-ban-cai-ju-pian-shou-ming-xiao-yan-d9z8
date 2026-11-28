@@ -26,6 +26,7 @@ def _arguments():
                     "features",
                     "model",
                     "replay",
+                    "imputation",
                     "shift",
                     "resources",
                 ],

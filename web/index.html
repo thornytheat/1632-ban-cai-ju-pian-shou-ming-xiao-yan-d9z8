@@ -25,6 +25,6 @@
 <label>裁决状态<select id="disposition"><option value="">全部状态</option><option value="allocated">已排入</option><option value="held">业务锁定</option><option value="manual">人工复核</option><option value="deferred">待排额度</option><option value="monitor">暂不处理</option></select></label></div>
 <div class="table-scroll" tabindex="0" role="region" aria-label="换型候选台账"><table><thead><tr><th scope="col">裁切批</th><th scope="col">分组</th><th scope="col">估计</th><th scope="col">额度</th><th scope="col">状态</th></tr></thead><tbody id="queue"></tbody></table></div></section>
 <section class="panel detail-panel"><div class="panel-title"><h2>裁切批证据</h2></div><div id="detail"><p>从队列选择单据。</p></div></section>
-<section class="panel replay model-paper" id="check_panel"><div class="panel-title"><h2>回放核验</h2></div><p id="model_line"></p><strong id="replay_loss">—</strong><p id="replay_metric"></p><p>候选模型 / 分组基线</p><p id="replay_count"></p><ul id="regimes"></ul></section>
+<section class="panel replay model-paper" id="check_panel"><div class="panel-title"><h2>回放核验</h2></div><p id="model_line"></p><strong id="replay_loss">—</strong><p id="replay_metric"></p><p>候选模型 / 分组基线</p><p id="replay_count"></p><ul id="regimes"></ul><div class="imputation-audit"><h3>缺测补估回放</h3><ul id="imputation"></ul></div></section>
 </main><footer class="statusbar"><span id="run_ticket">—</span><span>演练档案</span><a class="export-action" id="export" href="/api/decisions.csv">导出当前单据 CSV</a></footer>
 </div></div></body></html>

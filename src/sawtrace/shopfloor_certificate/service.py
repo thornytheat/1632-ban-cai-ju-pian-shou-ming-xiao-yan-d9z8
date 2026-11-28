@@ -77,6 +77,7 @@ def evidence(report: dict, step: str):
         "features": report["signal_ranges"],
         "model": report["model"],
         "replay": report["evaluation"],
+        "imputation": report["signal_ranges"]["imputation_replay"],
         "shift": report["drift"],
         "resources": {"used": report["resource"], "summary": report["summary"]},
     }[step]

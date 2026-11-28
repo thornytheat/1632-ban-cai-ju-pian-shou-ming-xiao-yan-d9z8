@@ -8,6 +8,12 @@ const reasons = {
   CROSS_SHIFT: '作业跨班', BUSINESS_LOCK: '前置条件锁定', TRUST_REVIEW: '需要人工确认', BELOW_ACTION: '低于处置门限',
   MISSING_DECISION_FIELD: '关键字段缺测', BACKTEST_GATE: '回放核验未通过', REGIME_CHANGED: '分布偏移',
   LOW_SUPPORT: '可比样本不足', OUT_OF_REFERENCE: '读数超出参考',
+  IMPUTATION_REPLAY_PASSED: '补估回放通过', IMPUTATION_ABOVE_BASELINE: '补估误差劣于分组基线',
+  JOINT_MISSING_WITHOUT_PRECEDENT: '电流锯齿同缺无历史先例', REPLAY_SUPPORT_TOO_SMALL: '回放配对样本不足',
+  NO_REPLAY_EVIDENCE: '该缺测模式无回放证据',
+};
+const patternLabels = {
+  kerf: '锯缝', hardness: '硬度', current: '电流', teeth: '锯齿', metres: '走刀', gap: '换型窗口', frozen: '锁定',
 };
 const nfmt = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
 
@@ -79,6 +85,27 @@ function showDetails(row) {
   for (const [key, val] of Object.entries(evidence.features)) terms.append(node('dt', key), node('dd', number(val)));
   fold.append(terms);
   ui.detail.append(fold);
+  if (evidence.imputation) ui.detail.append(imputationBlock(evidence.imputation));
+}
+
+function imputationBlock(imp) {
+  const block = node('details', null, {open: ''});
+  block.append(node('summary', `缺测补估证据 · ${imp.pattern.map(key => patternLabels[key] || key).join('＋')}`));
+  const dl = node('dl', null, {class: 'ticket-values'});
+  const verdictText = imp.trusted ? '采信补估（历史拟合）' : `驳回补估（${reasons[imp.reason] || imp.reason}）`;
+  const items = [['补估裁决', verdictText], ['采用来源', imp.chosen_source === 'trained' ? '历史拟合' : '分组基线']];
+  if (imp.policy) {
+    items.push(
+      ['回放配对 / 已确认', `${imp.policy.replay_cases} / ${imp.policy.observed_cases}`],
+      ['补估 MAE', number(imp.policy.imputation_mae)],
+      ['分组基线 MAE', number(imp.policy.baseline_mae)],
+      ['齐全单 MAE', number(imp.policy.full_record_mae)],
+      ['同缺先例数', number(imp.policy.joint_support)],
+    );
+  }
+  for (const [key, value] of items) dl.append(node('dt', key), node('dd', value));
+  block.append(dl);
+  return block;
 }
 
 function renderQueue() {
@@ -115,7 +142,7 @@ function renderQueue() {
 }
 
 function replayEvidence() {
-  const { evaluation, drift } = state.data;
+  const { evaluation, drift, signal_ranges } = state.data;
   const overall = evaluation.overall;
   ui.model_line.textContent = state.data.model.algorithm;
   ui.replay_loss.textContent = `${number(overall.loss)} / ${number(overall.reference_loss)}`;
@@ -125,6 +152,25 @@ function replayEvidence() {
   for (const [name, meta] of Object.entries(drift.groups)) {
     const status = ({ STABLE: '参考稳定', WATCH: '持续观察', REGIME_CHANGED: '暂停自动', LOW_SUPPORT: '样本不足', NO_BATCH: '空组' })[meta.status];
     ui.regimes.append(node('li', `${name} · ${status}`, {'data-status': meta.status}));
+  }
+  renderImputation(signal_ranges?.imputation_replay);
+}
+
+function renderImputation(audit) {
+  if (!ui.imputation) return;
+  ui.imputation.replaceChildren();
+  if (!audit) return;
+  const head = node('p', `遮读回放 第 ${audit.holdout_days[0]}–${audit.holdout_days[1]} 日 · 标签截至第 ${audit.label_cutoff} 日`);
+  ui.imputation.append(head);
+  const rejected = audit.policies.filter(policy => !policy.trusted);
+  const passed = audit.policies.length - rejected.length;
+  ui.imputation.append(node('p', `补估模式 ${audit.policies.length} 项：采信 ${passed} · 驳回 ${rejected.length}`));
+  for (const policy of audit.policies) {
+    const name = `${policy.group} · ${policy.pattern.map(key => patternLabels[key] || key).join('＋')}`;
+    const detail = policy.trusted
+      ? `补估 ${number(policy.imputation_mae)} ≤ 基线 ${number(policy.baseline_mae)}`
+      : `${reasons[policy.reason] || policy.reason}（补估 ${number(policy.imputation_mae)} / 基线 ${number(policy.baseline_mae)}）`;
+    ui.imputation.append(node('li', `${name} · ${detail}`, {'data-status': policy.trusted ? 'STABLE' : 'REGIME_CHANGED'}));
   }
 }
 
