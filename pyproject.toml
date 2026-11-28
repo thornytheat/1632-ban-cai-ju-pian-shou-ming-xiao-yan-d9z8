@@ -1,0 +1,10 @@
+[project]
+name = "sawtrace"
+version = "1.0.0"
+requires-python = ">=3.12"
+description = "板材锯片寿命校验"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

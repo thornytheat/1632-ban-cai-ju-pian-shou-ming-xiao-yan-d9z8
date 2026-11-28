@@ -1,0 +1,6 @@
+:root {
+  --bg:#26231d; --surface:#342e25; --ink:#f6e9d3; --muted:#c7b499; --line:#514537;
+  --accent:#f2ac65; --accent-soft:#665040; --warning:#f6cd7b; --button-text:#26231d;
+  --font-ui:"DIN Alternate", "PingFang SC", sans-serif; --font-display:"DIN Alternate", "PingFang SC", sans-serif; --font-num:"SF Mono", Menlo, monospace;
+  --radius:1px; --pad:16px; --gap:7px; --row:30px; --control:38px;
+}
